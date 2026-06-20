@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language name="GOMEL" version="0.8">
+
+    <!-- Метаданные -->
+    <description>
+        Язык на замену HTML-у.
+        Предназначен для простых команд: вывод текста, паузы, создание HTML-блоков, переходы.
+    </description>
+
+    <!-- Блок логотипа (добавлен для визуального идентификатора) -->
+    <logo src="assets/gomel-logo.png" type="png">
+        <alt>GOMEL — scripting language based on PHP</alt>
+    </logo>
+
+    <!-- Настройки по умолчанию -->
+    <defaults>
+        <defaultColor>#000000</defaultColor>
+        <backgroundColor>#FFFFFF</backgroundColor>
+    </defaults>
+
+    <!-- Порядок важен: сначала более специфичные правила (комментарии, строки), потом общие -->
+    <rules>
+        <!-- Комментарии: всё от # до конца строки -->
+        <rule type="comment" scope="line">
+            <pattern>^#.*\$</pattern>
+            <color>#6C7059</color>
+            <style>italic</style>
+            <description>Однострочный комментарий</description>
+        </rule>
+
+        <!-- Ключевые слова: label, say, wait, goto, import, create, set, if, then, else, export, select -->
+        <rule type="keyword" scope="word">
+            <values>
+                <value>label</value>
+                <value>say</value>
+                <value>goto</value>
+                <value>wait</value>
+                <value>import</value>
+                <value>create</value>
+                <value>set</value>
+                <value>if</value>
+                <value>then</value>
+                <value>else</value>
+                <value>export</value>
+                <value>select</value>
+            </values>
+            <color>#F400A1</color>
+            <style>bold</style>
+            <caseSensitive>false</caseSensitive>
+            <description>Зарезервированные команды языка</description>
+        </rule>
+
+        <!-- Строки в двойных и одинарных кавычках с поддержкой экранирования -->
+        <rule type="string" scope="match">
+            <pattern>(["'])(?:\\.|(?!\1)[^\\\r\n])*\1</pattern>
+            <color>#f54021</color>
+            <style></style>
+            <description>Текстовые строки</description>
+        </rule>
+
+        <!-- Числа: целые и дробные, включая отрицательные -->
+        <rule type="number" scope="match">
+            <pattern>-?\d+(?:\.\d+)?</pattern>
+            <color>#0000ff</color>
+            <style></style>
+            <description>Числовые литералы</description>
+        </rule>
+
+        <!-- Операторы: = [ ] < > -->
+        <rule type="operator" scope="char">
+            <characters>=[]&lt;&gt;</characters>
+            <color>#013220</color>
+            <style></style>
+            <description>Операторы присваивания и разметки</description>
+        </rule>
+
+        <!-- HTML-теги внутри create: <tag>...</tag> -->
+        <rule type="tag" scope="match">
+            <pattern>&lt;[^&gt;]+&gt;</pattern>
+            <color>#f54021</color>
+            <style></style>
+            <description>HTML-разметка для блоков контента</description>
+        </rule>
+    </rules>
+
+    <!-- Примечания для разработчиков -->
+    <notes>
+        <note level="important">
+            Правила применяются строго в порядке объявления в секции &lt;rules&gt;.
+            Это гарантирует, что комментарии и строки не будут ошибочно распознаны как ключевые слова.
+        </note>
+        <note level="info">
+            Для реализации в самописном редакторе достаточно последовательно применить
+            регулярные выражения из &lt;pattern&gt; к каждой строке текста.
+        </note>
+    </notes>
+</language>
